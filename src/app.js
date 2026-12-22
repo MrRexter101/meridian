@@ -690,7 +690,7 @@ $('#loginForm').addEventListener('submit', function(e){
   }
   if(name.length < 2)      return fail('Enter your name — it is how your progress is recorded.', $('#nameIn'));
   if(!/\s/.test(name))     return fail('Please give your full name, not just a first name.', $('#nameIn'));
-  if(!code)                return fail('Enter the access code you were given.', $('#codeIn'));
+  if(!code)                return fail('Enter the viewer code shown above.', $('#codeIn'));
 
   var found=null;
   var roster = M.roster();

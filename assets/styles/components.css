@@ -70,6 +70,11 @@
 .login-mark .wordmark{font-family:var(--font-display);font-size:1.32rem;font-weight:600;letter-spacing:-.03em;font-variation-settings:"WONK" 1}
 .login-card h1{font-size:1.72rem;font-variation-settings:"SOFT" 20,"opsz" 40;margin-bottom:7px}
 .login-card .lede{color:var(--text-2);font-size:.94rem;margin-bottom:24px;line-height:1.55}
+.viewer-code{
+  background:var(--brand-soft);color:var(--brand-text);font-size:.88rem;line-height:1.5;
+  padding:11px 14px;border-radius:12px;margin-bottom:20px;
+}
+.viewer-code strong{white-space:nowrap;letter-spacing:.03em;user-select:all}
 .field{display:block;margin-bottom:15px}
 .field span{display:block;font-size:.79rem;font-weight:600;color:var(--text-2);margin-bottom:6px;letter-spacing:.01em}
 .field input{
