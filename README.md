@@ -35,26 +35,21 @@ command above.
 
 ## Sign in
 
-**People type their own name plus an access code.** You hand out codes; they
-supply the identity. The pairing lands in your Google Sheet, so you learn who
-holds which seat without assigning names in advance.
-
-Twenty participant codes, plus two more, are in
-[`docs/CREDENTIALS.md`](docs/CREDENTIALS.md) — print it and cut along the rows.
+Type your name and the viewer code:
 
 | Who | Code | What it does |
 |---|---|---|
-| Twenty participants | `CKTE-44CW` … | One seat each, cities unlock in order |
-| Recruiters | `MERIDIAN-TOUR` | All seven cities open immediately, tagged separately |
-| You | *(held by you)* | Adds the **Cohort** screen |
+| Anyone viewing the work | `MERIDIAN-TOUR` | All seven cities open immediately |
 
-Codes ignore case and hyphens, and avoid every ambiguous character — no O, I, S,
-B, 0, 1, 5 or 8 — so they survive being read aloud or typed on a phone.
+The workshop has finished, so the twenty participant codes and the facilitator
+code are switched off. During the course each person typed their own name against
+a seat code, and that pairing landed in a Google Sheet.
+
+Codes ignore case and hyphens.
 
 > **It gates content. It does not secure it.** There is no server, so the code
 > list is readable in `src/config.js`. The sign-in screen says this plainly.
-> Nothing confidential belongs behind it — and **change the admin code before
-> you share the link anywhere.**
+> Nothing confidential belongs behind it.
 
 ## Ship it
 
@@ -171,11 +166,12 @@ The site is the repository. There is no build step.
 `assets/`, and fails the build if `docs/`, `server/` or `studio/` are ever
 staged.
 
-**The admin code is not in this repository.** It lives in `src/config.js`
-as a SHA-256 digest, so it works exactly as before but cannot be read off
-the source. To rotate it: uppercase the new code and strip punctuation
-(`AB-CD-1234` hashes as `ABCD1234`), take the SHA-256, paste the digest
-into the `hash` field. Hashing stops it being *read*, not *brute-forced*.
+**The admin seat is switched off.** To bring it back with a new code:
+uppercase the code and strip punctuation (`AB-CD-1234` hashes as `ABCD1234`),
+take the SHA-256, and add `{ hash:'…', role:'admin', seat:'admin' }` to
+`M.ROSTER`. Then empty `M.ROSTER_CSV`, because a sheet that loads replaces that
+list. Hashing stops it being *read*, not *brute-forced*. Never put the
+admin code in the published sheet: that sheet is public.
 
 ---
 
@@ -268,11 +264,11 @@ a number at you, and the panel says so.
 
 ## Access codes without redeploying
 
-**Your sheet is already made:** [Meridian — Access Codes](https://docs.google.com/spreadsheets/d/15OHLp7LGQUac7gQ76ioarKspZGvqYC-IUyLHzhNzNSY/edit). Publish the `Codes` tab as CSV and paste the URL into `M.ROSTER_CSV`.
-
 Codes live in a Google Sheet you control — add a row and someone can sign
-in, set `Active` to `FALSE` and they cannot. Setup is three minutes and it is
-documented in [`docs/ACCESS-SHEET.md`](docs/ACCESS-SHEET.md).
+in, set `Active` to `FALSE` and they cannot. Use the columns Code, Role, Seat,
+Name and Active, publish the tab as CSV (File → Share → Publish to web) and
+paste the URL into `M.ROSTER_CSV`. Publishing makes the tab public, so leave
+Name empty.
 
 The baked-in `M.ROSTER` stays as the offline fallback, so a dropped connection
 never locks a room out mid-session.
@@ -323,7 +319,7 @@ src/
   arrival.js                scrubs the hero film by scroll; seek-coalesced
 studio/                     Remotion project — the source of the hero film
 server/Code.gs              Google Apps Script: check-in log + daily digest
-docs/                       PRD, product context, design system, credentials
+docs/                       PRD, product context, design system, security
 .github/workflows/          Pages deploy
 ```
 

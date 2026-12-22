@@ -191,8 +191,9 @@ tab in that file is untouched and unreported.
 These are consequences of a static site, not bugs. Know them, decide if you
 accept them.
 
-1. **Every access code is in the bundle** (`src/config.js`) and in the
-   published CSV. Anyone can read them and sign in as anyone.
+1. **The viewer code is in the bundle** (`src/config.js`) and in the
+   published CSV, on purpose. The participant and admin codes are switched
+   off; they are still in the repository's history, so never reuse them.
 2. **The published sheet is public.** "Publish to web" means readable by
    anyone with the link, forever, regardless of Drive sharing settings. Put
    nothing in that tab but codes, roles and seats.
@@ -210,13 +211,8 @@ accept them.
 
 `.github/workflows/deploy.yml` stages only `index.html`, `src/` and
 `assets/`. It deliberately does **not** publish `docs/`, `server/` or
-`studio/`, and fails the build if any of them are staged — because
-`docs/CREDENTIALS.md` lists every access code against a seat name, and a
-markdown table at a guessable URL is far more discoverable than the same
-codes sitting in `src/config.js`.
-
-That is defence in depth, not a fix. The codes are still readable in the
-bundle. The item below is the fix.
+`studio/`, and fails the build if any of them are staged. The browser does
+not need them.
 
 ---
 
@@ -224,14 +220,12 @@ bundle. The item below is the fix.
 
 Four things. The first two are yours alone.
 
-- [x] **The admin code is no longer in the bundle.** It is stored as a
-      SHA-256 digest in `src/config.js`; the code itself works unchanged but
-      cannot be read off the page source, and it is not written in this
-      repository. To rotate it: pick a new code, uppercase it and strip
-      punctuation (`AB-CD-1234` hashes as `ABCD1234`), take the SHA-256, and
-      paste the digest into the `hash` field. Hashing stops it being *read*,
-      not *brute-forced* — a short code in a known format is guessable given
-      effort, so rotate it if you ever suspect it is out.
+- [x] **The participant and admin codes are switched off.** Only the viewer
+      code signs in. To bring an admin seat back, pick a new code, uppercase
+      it and strip punctuation (`AB-CD-1234` hashes as `ABCD1234`), take the
+      SHA-256, and add it to `M.ROSTER` as a `hash`, and empty
+      `M.ROSTER_CSV` (a sheet that loads replaces that list). Never put it in the
+      published sheet, which is public.
 - [ ] **Delete the *Latest field note* column** from the Roster tab, and
       clear any notes collected before the fix above — they were gathered
       without disclosure.
@@ -240,6 +234,6 @@ Four things. The first two are yours alone.
 - [ ] **Uncomment the CSP** in `index.html` once the site is on a real
       origin. It breaks `file://`, so it stays off until you deploy.
 
-Then, on the day: open the site as a participant code, confirm the Cohort
+Then, on the day: open the site with the viewer code, confirm the Cohort
 button is **not** visible, and confirm a saved note does **not** appear in
 your sheet until you tap Share.

@@ -671,9 +671,8 @@ M.rosterStatus = function(){ return rosterState; };
 
 function normalise(c){ return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
 
-/* A roster row matches either by plain code or by digest. Only the admin
-   seat uses the digest form — see the note in config.js for why that one
-   and not the others. */
+/* A roster row matches either by plain code or by SHA-256 digest. Use the
+   digest form for any seat whose code should not be readable in config.js. */
 function rosterMatch(row, code){
   if(row.code) return normalise(row.code) === code;
   if(row.hash) return M.sha256(code) === row.hash;
@@ -691,12 +690,12 @@ $('#loginForm').addEventListener('submit', function(e){
   }
   if(name.length < 2)      return fail('Enter your name — it is how your progress is recorded.', $('#nameIn'));
   if(!/\s/.test(name))     return fail('Please give your full name, not just a first name.', $('#nameIn'));
-  if(!code)                return fail('Enter the access code from your handout.', $('#codeIn'));
+  if(!code)                return fail('Enter the access code you were given.', $('#codeIn'));
 
   var found=null;
   var roster = M.roster();
   for(var i=0;i<roster.length;i++) if(rosterMatch(roster[i], code)) found=roster[i];
-  if(!found){ $('#codeIn').value=''; return fail('That code was not recognised. Codes look like XXXX-XXXX and use no letter O, I, S or B.', $('#codeIn')); }
+  if(!found){ $('#codeIn').value=''; return fail('That code was not recognised. Check it and try again.', $('#codeIn')); }
 
   box.hidden=true;
   M.user = {

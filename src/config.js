@@ -27,54 +27,19 @@ M.SHEET_URL = '';
 M.ROSTER_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQptExgi0IFtQuDtywHgaws8Kn4tA1ZOWWuFGoABd4PKWe-6axrBcW9xHWlrN7_VEvp8oiiqLbot8Ze/pub?output=csv';
 
 /* ── Access codes ──────────────────────────────────────────────────────
-   People type their OWN name and one of these codes. The pairing is what
-   lands in your Sheet, so you learn who holds which seat without having
-   to assign names in advance.
+   The workshop is over, so its twenty participant seats and the facilitator
+   seat are switched off. One viewer code stays, for anyone who wants to look
+   at the work. It unlocks all seven cities immediately, and activity is
+   tagged separately.
 
-   Codes use an unambiguous alphabet — no O/0, I/1, S/5, B/8 — so they
-   survive being read aloud, printed, or typed on a phone.
+   To run a cohort again, issue NEW codes in the access-code sheet. The old
+   ones are in this repository's history, so treat them as public.
 
    This gates content. It does not secure it: there is no server, so the
    list below is readable in this file by anyone who opens it. Nothing
    confidential belongs behind it. */
 M.ROSTER = [
-  { code:'CKTE-44CW', role:'participant', seat:1 },
-  { code:'XMWN-AJUY', role:'participant', seat:2 },
-  { code:'W4VN-VV4X', role:'participant', seat:3 },
-  { code:'HWMF-49HF', role:'participant', seat:4 },
-  { code:'43MK-3NFK', role:'participant', seat:5 },
-  { code:'MPD7-CXHK', role:'participant', seat:6 },
-  { code:'7QH4-LUFT', role:'participant', seat:7 },
-  { code:'QPXD-MAVT', role:'participant', seat:8 },
-  { code:'FWAF-A7JL', role:'participant', seat:9 },
-  { code:'MMHY-XPEX', role:'participant', seat:10 },
-  { code:'JCKC-UF69', role:'participant', seat:11 },
-  { code:'NAVF-XVAY', role:'participant', seat:12 },
-  { code:'W74F-Q9D6', role:'participant', seat:13 },
-  { code:'MXQD-6MNY', role:'participant', seat:14 },
-  { code:'YJ9X-KMA4', role:'participant', seat:15 },
-  { code:'KXLC-QAJF', role:'participant', seat:16 },
-  { code:'J9YR-CDPA', role:'participant', seat:17 },
-  { code:'MRA3-H7XF', role:'participant', seat:18 },
-  { code:'WCTX-RDE7', role:'participant', seat:19 },
-  { code:'7AXN-W7J9', role:'participant', seat:20 },
-
-  /* One shared code for recruiters and anyone you want to show the work to.
-     Unlocks all seven cities immediately — they are here to see the range,
-     not to grind through quizzes. Their activity is tagged separately so it
-     never mixes with cohort data. */
-  { code:'MERIDIAN-TOUR', role:'recruiter' },
-
-  /* Yours. Adds the cohort screen. */
-  /* The admin seat is stored as a SHA-256 digest, not as text.
-     Every other code in this file is plainly readable, and that is fine —
-     they gate content, and the content is the point. This one opens the
-     cohort screen, so it is the one worth not printing in a file that
-     every visitor downloads. Hashing does not make it secret (a short
-     code in a known format is guessable given effort) but it does mean
-     the code cannot be READ off the page, which is the actual thing that
-     happens. The code itself is unchanged — sign in with it as before. */
-  { hash:'3d70fd252276e730c630e9ef14cf69c0f27a03db3017adef5a21396379f0ac35', role:'admin', seat:'admin' }
+  { code:'MERIDIAN-TOUR', role:'recruiter' }
 ];
 
 M.XP = { city:60, correct:12, checkin:10, note:40 };
